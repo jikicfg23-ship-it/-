@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>الفيوم: صراع المراكز – الإصدار 0.1</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="eyebrow">لعبة استراتيجية وإدارة محافظة</div>
+    <h1>الفيوم: صراع المراكز</h1>
+    <p>الإصدار التجريبي 0.1 · خريطة تفاعلية</p>
+  </div>
+  <div class="turnbox"><span>السنة الأولى</span><strong id="turnLabel">الدور 01</strong><button id="nextTurn">إنهاء الدور ←</button></div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <section class="panel player-panel">
+      <h2>إدارة اللاعب</h2>
+      <label for="playerCenter">اختر المركز الذي تديره</label>
+      <select id="playerCenter"></select>
+      <div class="stats">
+        <div><small>الميزانية التجريبية</small><b id="budget">٥٠٠٬٠٠٠ ج.م</b></div>
+        <div><small>مستوى الخدمات</small><b id="services">٥٠ / ١٠٠</b></div>
+      </div>
+      <p class="hint">القيم المالية والخدمية افتراضية لأغراض اختبار اللعبة، وليست بيانات حكومية.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>مراكز محافظة الفيوم</h2><span id="centerCount">٦ مراكز</span></div>
+      <div id="centerList" class="center-list"></div>
+    </section>
+
+    <section class="panel details" id="details">
+      <h2 id="detailTitle">اختر مركزاً من القائمة أو الخريطة</h2>
+      <p id="detailDescription">اضغط على علامة أي مركز لعرض بياناته.</p>
+      <div class="detail-grid">
+        <div><small>السكان</small><b id="detailPopulation">غير محدد</b></div>
+        <div><small>القرى المسجلة</small><b id="detailVillages">٠</b></div>
+        <div><small>مستوى التنمية</small><b id="detailDevelopment">٥٠ / ١٠٠</b></div>
+      </div>
+      <h3>القرى والوحدات المحلية</h3>
+      <div id="villageList" class="village-list">
+        <p class="hint">قوائم القرى التفصيلية ستُضاف بعد مراجعة التبعية الإدارية لكل قرية.</p>
+      </div>
+    </section>
+  </aside>
+
+  <section class="map-area">
+    <div class="map-heading">
+      <div><h2>الخريطة التفاعلية لمحافظة الفيوم</h2><p>حرّك الخريطة، كبّرها، واضغط على علامات المراكز.</p></div>
+      <button id="fitMap" class="secondary">إظهار المحافظة</button>
+    </div>
+    <div id="map" aria-label="خريطة تفاعلية لمحافظة الفيوم"></div>
+    <div class="map-legend"><span class="dot"></span> مركز إداري · اضغط على العلامة لفتح بيانات المركز</div>
+    <div id="mapStatus" class="map-status">الخريطة تحتاج إلى اتصال بالإنترنت لتحميل خلفية الخرائط.</div>
+  </section>
+</main>
+<footer>
+  <span>الفيوم: صراع المراكز – 0.1</span>
+  <span>بيانات تجريبية قابلة للتطوير · واجهة عربية بالكامل</span>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>
